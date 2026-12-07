@@ -1,6 +1,6 @@
 # Official PBR Policy Routing: Complete Configuration (ImmortalWrt 25.x / iStoreOS)
 
-> Proven on production: Buero (123.1) + Test (31.1). Package: pbr 1.2.2-r20 (fw4/nftables).
+> Proven on production: Site A + Test. Package: pbr 1.2.2-r20 (fw4/nftables).
 > Architecture: **default full-tunnel + CN offload** — wg0 carries everything (IPv4+IPv6), one pbr policy strips CN IPv4 back to wan.
 
 ## 1. Install packages & dependencies

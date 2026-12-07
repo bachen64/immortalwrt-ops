@@ -1,6 +1,6 @@
 # 全隧道 + metric 10/20：三重自动回退架构
 
-> 生产验证：Buero (123.1)，2026-10-29 故障注入实测全过。
+> 生产验证：Site A，2026-10-29 故障注入实测全过。
 
 ## 架构
 
@@ -50,7 +50,7 @@ setsid /root/fault-inject.sh </dev/null >/dev/null 2>&1 &
 while true; do date +%T; ip route get 114.114.114.114 | head -1; sleep 10; done
 ```
 
-实测记录（Buero，2026-10-29）：
+实测记录（Site A，2026-10-29）：
 - 基线：双默认路由 `wg0 metric 10` + `wan metric 20` ✓
 - `pbr stop` → 114.114.114.114 由 `pbr_wan→wan` 变 `dev wg0`，30000 规则消失 ✓
 - `pbr start` → 自动重建 ✓

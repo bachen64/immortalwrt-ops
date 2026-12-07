@@ -1,6 +1,6 @@
 # 官方 PBR 包策略分流：完整配置（ImmortalWrt 25.x / iStoreOS）
 
-> 实战验证来源：Buero (123.1) 生产部署 + Test (31.1) 攻关。包版本：pbr 1.2.2-r20（fw4/nftables）。
+> 实战验证来源：Site A 生产部署 + Test 攻关。包版本：pbr 1.2.2-r20（fw4/nftables）。
 > 架构：**默认全隧道 + 国内剥离**——wg0 全接管 IPv4+IPv6，pbr 一条 policy 把国内 IPv4 剥离回 wan。
 
 ## 1. 装包与依赖

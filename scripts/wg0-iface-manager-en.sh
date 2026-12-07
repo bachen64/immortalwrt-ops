@@ -23,7 +23,7 @@
 # Placeholder for the public repo: set this to your own DDNS endpoint
 # hostname (dynv6 / Cloudflare / etc.) before deploying, otherwise the
 # script can never resolve the peer.
-DDNS_DOMAIN="CHANGE-ME.dynv6.net"
+DDNS_DOMAIN="peer.dynv6.net"
 WG_INTERFACE="wg0"
 IP_FILE="/var/run/office_last_ip.txt"
 LOG_TAG="wg0-iface-manager"
@@ -185,7 +185,7 @@ check_dns_resolution() {
     # Extract the address on the line right AFTER "Name:".
     # Busybox nslookup prints a server block "Address 1: 127.0.0.1:53" BEFORE
     # "Name:"; a naive grep|tail picked that up as a bogus answer when the real
-    # query failed (JM1 2026-11-03 false "IP changed" incident). Column position
+    # query failed (Device R1 2026-11-03 false "IP changed" incident). Column position
     # is unreliable ("Address:" vs "Address 1:"), so strip the whole label.
     result=$(nslookup -type="$ip_type" "$domain" 2>/dev/null \
         | sed -n '/^Name:/{n;s/^[^:]*:[[:space:]]*//;p}')

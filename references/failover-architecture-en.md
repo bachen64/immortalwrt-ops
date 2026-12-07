@@ -1,6 +1,6 @@
 # Full-Tunnel + metric 10/20: Triple Automatic Failover Architecture
 
-> Production-verified on Buero (123.1), fault-injection tested 2026-10-29.
+> Production-verified on Site A, fault-injection tested 2026-10-29.
 
 ## Architecture
 
@@ -50,7 +50,7 @@ Meanwhile sample from the controller (every 10 s):
 while true; do date +%T; ip route get 114.114.114.114 | head -1; sleep 10; done
 ```
 
-Measured record (Buero, 2026-10-29):
+Measured record (Site A, 2026-10-29):
 - Baseline: dual default routes `wg0 metric 10` + `wan metric 20` ✓
 - `pbr stop` → 114.114.114.114 switches from `pbr_wan→wan` to `dev wg0`, rule 30000 gone ✓
 - `pbr start` → rules rebuild automatically ✓

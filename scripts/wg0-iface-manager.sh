@@ -6,7 +6,7 @@
 # v2.5: cron巡检静默运行，仅在事件发生时记录日志（IP变化/重启/警告/错误）；
 #        使用 --check 可查看完整诊断输出。
 # v2.6: 修复DNS解析——真实查询失败时曾把dnsmasq自身的127.0.0.1:53 server行
-#        误当答案，导致误判"IP变化"并反复重启wg0（JM1 2026-11-03事故）。
+#        误当答案，导致误判"IP变化"并反复重启wg0（Device R1 2026-11-03事故）。
 #        现在只接受"Name:"行之后的地址；本地/可疑答案按解析失败处理并跳过本轮。
 # v2.7: 对端IP未变但wg0自身DISCONNECTED时（如重启后endpoint卡在0.0.0.0），
 #        强制重启wg0以恢复连接。
@@ -21,7 +21,7 @@
 # 配置参数区
 # ============================================================================
 # 发布版占位：部署前改成你自己的 DDNS 端点域名，否则永远解析不到对端
-DDNS_DOMAIN="CHANGE-ME.dynv6.net"
+DDNS_DOMAIN="peer.dynv6.net"
 WG_INTERFACE="wg0"
 IP_FILE="/var/run/office_last_ip.txt"
 LOG_TAG="wg0-iface-manager"
@@ -182,7 +182,7 @@ check_dns_resolution() {
 
     # 只取 "Name:" 行下一行的地址。
     # busybox nslookup 在 "Name:" 之前还有一段 server 输出 "Address 1: 127.0.0.1:53"；
-    # 以前 grep|tail 会在真实查询失败时把它误当答案（2026-11-03 JM1 误判"IP变化"事故）。
+    # 以前 grep|tail 会在真实查询失败时把它误当答案（2026-11-03 Device R1 误判"IP变化"事故）。
     # 列位置不可靠（"Address:" 与 "Address 1:"），因此直接剥掉行首标签。
     result=$(nslookup -type="$ip_type" "$domain" 2>/dev/null \
         | sed -n '/^Name:/{n;s/^[^:]*:[[:space:]]*//;p}')
